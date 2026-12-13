@@ -1,19 +1,22 @@
-Por medio del MAS, se integrarán y compararán las
-respuestas para finalmente tomar decisiones sobre las respuestas que el sistema entrega.
-Específicamente, se pide:
+# ¿Va a estar lleno el gimnasio? Clasificación, regresión y un sistema multiagente
 
-Formule una pregunta de CLASIFICACIÓN no trivial referente al dataset
-que eligió. Elija 3 algoritmos de clasificación de los vistos en clase y asigne cada uno como
-una tarea independiente al MAS. Asimismo, seleccione al menos dos métricas para evaluar
-los algoritmos. Una vez ejecutadas las tareas, entregue la(s) mejor(es) respuesta(s) de las
-tres: esto es, aquella(s) que exhiba(n) las mejores métricas.
+Trabajo del curso de Inteligencia Artificial (UDP). Usa el dataset [Crowdedness at the Campus Gym](https://www.kaggle.com/datasets/nsrose7224/crowdedness-at-the-campus-gym) de Kaggle para responder dos preguntas a partir de la hora y el día de la semana:
 
-Formule ahora una pregunta de REGRESIÓN no trivial referente al mismo
-eligido. Use KNN y regresión lineal, y asigne cada algoritmo como una tarea independiente
-al MAS. Al igual que en el caso anterior, seleccione al menos dos métricas para evaluar los
-algoritmos. Una vez ejecutadas las tareas, entregue la(s) mejor(es) respuesta(s) de las tres:
-esto es, aquella(s) que exhiba(n) las mejores métricas.
+- **Clasificación:** ¿el gimnasio va a estar lleno?
+- **Regresión:** ¿cuántas personas va a haber?
 
-Integre los puntos 1. y 2. en el MAS, de modo que se tome una decisión
-completa respecto de las preguntas analizando tanto la perspectiva de clasificación como de
-regresión. Todo se debe hacer en una única ejecución usando el MAS
+## Cómo está resuelto
+
+**Clasificación.** Se considera "lleno" cuando la cantidad de personas supera el percentil 75. Se comparan tres modelos: regresión logística, KNN y SVM. Cada uno se evalúa con accuracy, F1 y precision, y se elige el mejor con un puntaje ponderado (F1 50 %, accuracy 30 %, precision 20 %).
+
+**Regresión.** Se comparan regresión lineal y KNN, medidos con RMSE y R².
+
+**Sistema multiagente.** Al final se juntan un clasificador (SVC) y un regresor (SVR) en una sola ejecución, y con las dos respuestas se arma una conclusión. Por ejemplo: "El gimnasio no estará lleno. Se esperan aproximadamente N personas".
+
+## Tecnologías
+
+Python, pandas, scikit-learn, NumPy, kagglehub.
+
+## Cómo usarlo
+
+Todo está en el archivo `Algoritmos-ML-MAS`, separado por partes. Se pensó para correr en un notebook de Kaggle o Colab; el dataset se descarga con `kagglehub`.
